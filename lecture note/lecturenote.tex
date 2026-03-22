@@ -1,0 +1,297 @@
+\documentclass[a4paper, twoside]{article}
+%\usepackage[utf8]{vietnam}
+\usepackage[utf8]{inputenc}
+\usepackage{anyfontsize,fontsize}
+\changefontsize[13pt]{13pt}
+\usepackage{commath}
+\usepackage[d]{esvect}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{slashed,cancel}
+\usepackage{indentfirst}
+\usepackage{pdfpages}
+\usepackage{graphicx}
+\usepackage{upgreek}
+\usepackage{nccmath,nicematrix}
+\usepackage{mathtools}
+\usepackage{amsmath,systeme,amsthm,amsfonts}
+\usepackage[thinc]{esdiff}
+\usepackage{hyperref}
+\usepackage{bm,physics}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{lipsum}
+
+\usepackage[most,many,breakable]{tcolorbox}
+
+\definecolor{mytheorembg}{HTML}{F2F2F9}
+\definecolor{mytheoremfr}{HTML}{00007B}
+
+
+
+\usepackage{geometry}
+\geometry{left=38mm,right=25 mm,top=25 mm,bottom=25 mm,includehead,includefoot}
+\setlength{\columnsep}{7mm}
+
+\newcommand{\image}[1]{
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=8.0cm,height=5.0cm]{pic/#1}
+  \label{#1}
+\end{figure}
+}
+\renewcommand{\l}{\ell}
+\newcommand{\dps}{\displaystyle}
+\newcommand{\mean}[1]{\langle{#1}\rangle}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\newcommand{\at}[2]{\bigg\rvert_{#1}^{#2} }
+
+
+\newcommand{\Qed}{\begin{flushright}\qed\end{flushright}}
+
+\newcommand{\solve}[1]{\setlength{\parindent}{0cm}\textbf{\textit{Solution: }}\setlength{\parindent}{1cm}#1 \Qed}
+
+\renewcommand{\baselinestretch}{2.0}
+
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem{problem}{Problem}
+{%
+  enhanced,
+  breakable,
+  colback = mytheorembg,
+  frame hidden,
+  boxrule = 0sp,
+  borderline west = {2pt}{0pt}{mytheoremfr},
+  sharp corners,
+  detach title,
+  % before upper = \tcbtitle\par\smallskip,
+  before upper* = \tcbtitle \par\smallskip,
+  coltitle = mytheoremfr,
+  fonttitle = \bfseries\sffamily,
+  description font = \mdseries,
+  separator sign none,
+  segmentation style={solid, mytheoremfr},
+}
+{p}
+
+\title{\Huge{A note on Quantum Mechanics}}
+%footnote
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhfoffset{0pt}
+\fancyfoot[LE]{Theoretical Physics}
+\fancyfoot[RO]{A note on Quantum Mechanics}
+\fancyfoot[RE,LO]{\thepage}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  filecolor=magenta,
+  urlcolor=blue!70!red,
+  pdftitle={QM},
+}
+
+\urlstyle{same}
+
+\setstretch{1.0}
+\renewcommand{\abstractname}{}
+\begin{document}
+\setlength{\parindent}{20pt}
+\newpage
+\author{Tran Khoi Nguyen \\ Department of Theoretical Physics}
+
+\maketitle
+%\begin{abstract}
+%	These notes are a review of the Quantum Mechanics course, with an emphasis on quantum mechanics. 
+%\end{abstract}
+%\newline
+
+\thispagestyle{fancy}
+\section{Introduction to quantum mechanics}
+\noindent There are three major ``pictures'' of Quantum Mechanics which are simply different ways of assigning the time-dependence among the state vectors and the operators. The equations of motion is used to study the motion of physical systems. If the state is known at a particular time, then this state is allowed to determine the previous or future time. The state of a physical time is described by a state vector in the vector space, the equation of motion could be an equation for the state vector. The state vector as such is not an observable, but the expectation value of dynamical variable, for instance $Q$, is an observable quantity. Therefore, the variation with time of $Q$ can be considered as an equation of motion. The variation with time of $Q$ can be obtained due to one of following situations
+\begin{itemize}
+	\item The state vector changes with time, but the operator remains constant with time is called ``Schr\"{o}dinger'' picture.
+	\item The operators changes with time, while the state vector remain constant with time is called ``Heisenberg picture''.
+	\item Both state vector and operator change with time is called ``Interaction/Dirac'' picture.
+\end{itemize}
+We will have a quick reference on how states and operators evolves in three pictures.
+\subsection{The Schr\"{o}dinger picture}
+\noindent The Schr\"{o}dinger picture is the canonical way of describing quantum mechanics. The operators such as $\hat{x}, \hat{p}$ are time-independent. Some operators may have an explicit time-dependence, but this dependence reflects external changes. For instance, an atom in a time-changing electric field, not the natural evolution of the system itself. So the Schr\"{o}dinger operators are defined by
+\begin{gather}
+	\hat{Q}_{\text{S}} (t) = \hat{Q}_{\text{S}},
+\end{gather}
+do not change in time, but state vector do evolve. For example, the Schr\"{o}dinger equation 
+\begin{gather}
+	i \hbar \frac{d}{dt} \ket{\psi_{\text{S}}(t)} = \hat{H}(x,p,t)\ket{\psi_{\text{S}}(t)}.
+	\label{Eq: Schrodinger equation}
+\end{gather}
+The solution of the Eq.~\eqref{Eq: Schrodinger equation} for state vector at time $t$ reads
+\begin{gather}
+	\ket{\psi_{\text{S}}(t)} = e^{ - \frac{i \hat{H} t}{\hbar} } \ket{\psi_{\text{S}}(0)}
+\end{gather}
+The evolution operator going form $t'$ to $t$ is defined by
+\begin{gather}
+	\hat{U}(t,t') = \mathcal{T} \exp\left\{ -i \int_{t'}^{t} \hat{H}(t_{0}) dt_{0} \right\}.
+\end{gather}
+If $\hat{H}$ is constant, one can obtain
+\begin{gather}
+	\hat{U}(t,t') = e^{-\frac{i \hat{H}t}{\hbar}}.
+\end{gather}
+Now the time derivative of expectation value of the operator $\hat{Q}_{\text{S}}$ in the state vector is given as
+\begin{equation}
+	\begin{aligned}
+		\frac{d}{dt} \ev{\hat{Q}_{\text{S}}} 
+		&= \frac{d}{dt}  \bra{\psi_{\text{S}(t)}} \hat{Q}_{\text{S}} \ket{\psi_{\text{S}}(t)}\\
+		&= \frac{i}{ \hbar} [\hat{H}, \hat{A}_{\text{S}}] + \ev{\frac{\hat{A}_{\text{S}}}{\partial t}}.
+	\end{aligned}
+\end{equation}
+If the operators $\hat{A}_{\text{S}}$ has no explicit dependence on time, one can get
+\begin{gather}
+	\frac{d}{dt} \ev{\hat{Q}_{\text{S}}}  = \frac{i}{ \hbar} [\hat{H}, \hat{A}_{\text{S}}] .
+\end{gather}
+If the operator $\hat{A}_{\text{S}}$ commutes with $\hat{H}$, then the operator $\hat{A}_{\text{S}}$ is a constant in time i.e. Schr\"{o}dinger picture.
+\subsection{The Heisenberg picture}
+\noindent The Heisenberg picture transfer to all of the time-dependence into the operators.
+The time dependence is completely taken up by the operators where the state vectors are fixed in time.
+By convention, we set the Heisenberg kets equals to the zero-time Schr\"{o}dinger kets
+\begin{gather}
+	\ket{\psi_{\text{H}}(t)} = \ket{\psi_{\text{S}}(0)} = U^{\dagger}(t,0)  \ket{\psi_{\text{S}}(t)}.
+\end{gather}
+In order to produce the same physical predictions, all inner product must be the same as in the Schr\"{o}dinger picture, so this requires
+\begin{gather}
+	\hat{Q}_{\text{H}}(t) = U^{\dagger}(t,0) \hat{Q}_{\text{S}}(t) U(t,0),
+\end{gather}
+where $U$ is exactly what was found for the Schr\"{o}dinger picture. Now the sate vector for the Heisenberg picture, we use the state vector for the Schr\"{o}dinger picture
+\begin{gather}
+	\ket{\psi_{\text{H}}(t)} = \underbrace{U^{\dagger}(t, 0) U(t, 0)}_{\mathbb{I}} \ket{\psi_{\text{S}}(0)}.
+\end{gather}
+This shows that the state vector in the Heisenberg picture is time-independent. Therefore, the operator in the Heisenberg picture reads
+\begin{gather}
+	\hat{H}_{\text{H}} = U^{\dagger}(t,0) \hat{H}_{\text{S}} U = H.
+\end{gather}
+This indicates that the Hamiltonian is the same in both Heisenberg and Schr\"{o}dinger pictures. You can check this as an exercise. The equation of motion can be obtained by differential of the operator $\hat{A}_{\text{H}}$ w.r.t time $t$. In particular, one have
+\begin{gather}
+	\frac{d}{dt} \hat{Q}_{\text{H}} = \frac{i}{\hbar} \left[ \hat{H}(t), \hat{Q}_{\text{H}}(t)\right] + \left( \frac{ \partial \hat{Q}_{ \text{H} }}{\partial t} \right)_{\text{H}},
+\end{gather}
+where
+\begin{gather}
+	\left( \frac{ \partial \hat{Q}_{ \text{H} }}{\partial t} \right)_{\text{H}} =  U^{\dagger}(t,0) \frac{\partial \hat{Q}_{\text{S}}(t) }{\partial t} U(t,0).
+\end{gather}
+\subsection{The Interaction/Dirac picture}
+\noindent State vectors and operators in this picture are time dependent. Such picture is very useful in the problems involving the perturbations. In the perturbation, the Hamiltonian has two terms: unperturbed and perturbed. In particular
+\begin{gather}
+	H = H^{0} + H'.
+\end{gather}
+where $H^{0}$ does not depend explicit on the time, but the $H'$ may depend on time. For convenience, we will remove the hat in operators. The interaction is defined in term of Schr\"{o}dinger picture by the state vector and operator
+\begin{gather}
+		\ket{\psi_{\text{I}}(t)} = \exp{ \frac{i H^{0} t}{\hbar} } \ket{\psi_{\text{S}}(t)}
+		\label{Eq: state interaction picture}, \\
+		A_{\text{I}}(t) = \exp{ \frac{i H^{0} t}{\hbar} } A_{\text{S}}(0) \exp{ - \frac{i H^{0} t}{\hbar} }
+\end{gather}
+Differntiating Eq.~\eqref{Eq: state interaction picture} w.r.t $t'$ ad multiplying by $i \hbar$, one can get
+\begin{gather}
+	i\hbar \frac{d}{dt} \ket{\psi_{\text{I}}(t)} = - H^{0} \ket{\psi_{\text{I}}(t)} +\exp{ \frac{i H^{0} t}{\hbar} } i \hbar \frac{d}{dt} \ket{\psi_{\text{S}}(t)}.
+	\label{Eq: state interaction picture diff}
+\end{gather}
+We have Schr\"{o}dinger equation and but the value of $H$ for interaction picture
+\begin{gather}
+	i \hbar \frac{d}{dt} \ket{\psi_{\text{S}}(t)} = (H^{0} + H') \ket{\psi_{\text{S}}(t)}.
+\end{gather}
+Using Eqs.~\eqref{Eq: state interaction picture} and \eqref{Eq: state interaction picture diff}, one can obtain
+\begin{gather}
+	\frac{d}{dt} \ket{\psi_{\text{I}}(t)} = H_{\text{I}}' \ket{\psi_{\text{I}}(t)},
+\end{gather}
+where
+\begin{gather}
+	H_{\text{I}}' = \exp{ \frac{i H^{0} t}{\hbar} } H' \exp{ -\frac{i H^{0} t}{\hbar} }.
+\end{gather}
+\section{Introduction to second quantization}
+\noindent In classical mechanics, identical particles such as electrons, retain their individuality despite having identical physical properties \footnote{Landau \& Lifshitz, Vol 3}. This allows us follow the trajectory of each individual particle, i.e. their time evolution in space. In quantum mechanics, however, the situation is fundamentally different. Due to the Heisenberg Uncertainty Principle, the concept of trajectory does not exist leading to identical particles are indistinguishable.
+
+Quantum mechanics often deals with systems consisting of a very large number of identical particles, interacting in complex ways. To effectively describe these sytems, second quantization has become the standard framework in modern quantum many-body theory. This formalism is work well with both Quantum Field Theory, where field operators are quantized, and Condensed Matter Theory, which inherently deals with many-particles systems. \textcolor{red}{In this work, we follow a particle-based approach. We first start to consider a identical particles systems and subsequently reformulate it within the second quantization framework.}
+
+\subsection{Identical particles}
+
+\noindent One of the most fundamental features of natures is the wave-particle duality. In quantum mechanics, classical variables are promoted to self-adjoint operators. This allows us to describe physical system in terms of probability distributions. For instance, given a state vector in a Hilbert space, one can associate a probability density to find the particle at any given position, as well as a probability distribution for measuring a cerain energy. In this framework, electrons are described by a wave-fucntion $\psi_{e}(\mathbf{r},t)$, which satisfies the Schr\"{o}dinger equation. The Hamiltonian takes the form
+\begin{gather}
+	H = \sum_{i} H_{\text{1e}}(\mathbf{r}_{i}) + \frac{1}{2} \sum_{i \neq j} V(\mathbf{r}_{i} - \mathbf{r}_{j}),
+\end{gather}
+where
+\begin{gather}
+	H_{\text{1e}}(\mathbf{r}_{i}) = - \frac{\hbar^{2} \nabla^{2}}{2 m_{\text{e}}} + U(\mathbf{r}_{i}),
+\end{gather} 
+denotes the single particle Hamiltonian, and $V(\mathbf{r}_{i} - \mathbf{r}_{j})$ is the interaction potential between particles. The quantity $\mathbf{r}_{i}$ denotes the coordinate of the $i^{\text{th}}$ particle. To solve the Hamiltonian of the full system, one often solves the single-particle Hamiltonian independently. This approach is known as the single-particle approximation. 
+
+We denote by $\psi_{1}(\mathbf{r}), \psi_{2}(\mathbf{r}),...$ some complete set of orthogonal and normalised wavefunction. Let us consider a system of two non-interacting particles, particle 1 and 2 in the state $\psi_{1}(\mathbf{r}_{1})$ and $\psi_{2}(\mathbf{r}_{2})$, respectively. With this definition the two particle wavefunction is given by
+\begin{gather}
+	\Psi_{\pm}(\mathbf{r}_{1}, \mathbf{r}_{2}) = \frac{1}{\sqrt{2}} \left( \psi_{1}( \mathbf{r}_{1} ) \psi_{2}(\mathbf{r}_{2}) \pm \psi_{2}(\mathbf{r}_{1}) \psi_{1}(\mathbf{r}_{2}) \right),
+	\label{Eq: two particle wavefunction}
+\end{gather}
+where $\pm$ denotes bosons$(+)$ or fermions$(-)$, respectively. \\
+Let us first consider a system of bosons. The Eq.~\eqref{Eq: two particle wavefunction} can be written in a more general form
+\begin{gather}
+	\Psi(\mathbf{r}_1,\dots,\mathbf{r}_N)
+	= \frac{1}{\sqrt{N! \prod_\lambda n_\lambda!}}
+	\sum_{\mathcal{P}}
+	\psi_{\lambda_1}(\mathbf{r}_{\mathcal{P}(1)})
+	...
+	\psi_{\lambda_N}(\mathbf{r}_{\mathcal{P}(N)}),
+	\label{Eq: Wavefunction bosons}
+\end{gather}
+where $N$ is the total number of particles, $\lambda_i$ denotes the single-particle states, and $n_\lambda$ is the occupation number of state $\lambda$, satisfies
+\begin{gather}
+	\sum_{\lambda} n_{\lambda} = N.
+\end{gather}
+The summation is taken over all permutations $\mathcal{P}$, ensuring the complete symmetrization of the wave function. \\
+\noindent For example, taking a systems with two particle in the ground state. One can have the total number of particles $N = 2$ and there are two particles in ground state $\psi_{1}$, i.e. $n_{\lambda_{0}} = 2$. Therefore, the wavefunction of this system can be written as
+\begin{equation}
+	\begin{aligned}
+		\Psi( \mathbf{r}_{1}, \mathbf{r}_{2} ) &= \frac{1}{\sqrt{2! 2!}} \left( \psi_{1}(\mathbf{r}_{1}) \psi_{1}(\mathbf{r}_{2}) + \psi_{1}(\mathbf{r}_{2}) \psi_{1}(\mathbf{r}_{1}) \right) \\
+		&= \psi_{1}(\mathbf{r}_{1}) \psi_{1}(\mathbf{r}_{2}).
+	\end{aligned}
+\end{equation} 
+In the case of fermions, the Eq.~\eqref{Eq: two particle wavefunction} now has the form
+\begin{gather}
+	\Psi(\mathbf{r}_1,\dots,\mathbf{r}_N)
+	= \frac{1}{\sqrt{N!}}
+	\begin{vmatrix}
+		\psi_{\lambda_{1}}(\mathbf{r}_1) & 	\psi_{\lambda_{2}}(\mathbf{r}_1) & \cdots & \psi_{\lambda_{N}}(\mathbf{r}_1) \\
+			\psi_{\lambda_{1}}(\mathbf{r}_2) & \psi_{\lambda_{2}}(\mathbf{r}_2) & \cdots & \psi_{\lambda_{N}}(\mathbf{r}_2) \\
+		\vdots & \vdots & \ddots & \vdots \\
+			\psi_{\lambda_{1}}(\mathbf{r}_N) & \psi_{\lambda_{2}}(\mathbf{r}_N) & \cdots & \psi_{\lambda_{N}}(\mathbf{r}_N)
+	\end{vmatrix}.
+	\label{Eq: Wavefunction fermions}
+\end{gather}
+The many-body wavefunction for fermions is know as a Slater determinant.
+\subsection{Second quantization}
+\noindent In the Dirac bracket representation, we can write Eqs.~\eqref{Eq: Wavefunction bosons} and \eqref{Eq: Wavefunction fermions} as
+\begin{gather}
+	\ket{ \lambda_{1}, \lambda_{2}, \dots, \lambda_{N} }
+	= \frac{1}{ \sqrt{N! \prod_{\lambda} n_{\lambda}!} }
+	\sum_{\mathcal{P}} \chi(\mathcal{P})
+	\ket{\psi_{\lambda_{\mathcal{P}(1)}}}
+	\otimes
+	\ket{\psi_{\lambda_{\mathcal{P}(2)}}}
+	\otimes ... \otimes
+	\ket{\psi_{\lambda_{\mathcal{P}(N)}}}.
+\end{gather}
+The set of symmetrized states is complete
+\begin{gather}
+	\sum \ket{ \lambda_{1}... \lambda_{N} } \bra{\lambda_{1} ...\lambda_{N}} = \textbf{1} ; \quad \text{completeness},
+\end{gather}
+but not normalized
+\begin{gather}
+	\bra{\lambda_{1} ...\lambda_{N}} \ket{ \lambda'_{1}... \lambda'_{N} } = \frac{1}{ N! \prod_{\lambda} n_{\lambda}!} \sum_{\mathcal{P}} \delta( \lambda_{\mathcal{P}1}, \lambda'_{1} ) ... \delta( \lambda_{\mathcal{P}N}, \lambda'_{N} ),
+	\label{Eq: Dirac notation not normalized}
+\end{gather}
+because the RHS of Eq.~\eqref{Eq: Dirac notation not normalized} in general will be smaller than 1.\\ Here we introduce a new representation
+\begin{gather}
+	\ket{n_{1}, n_{2},.., n_{i}} = \frac{1}{ \sqrt{N! \prod_{\lambda} n_{\lambda}!} } \ket{ \lambda_{1}... \lambda_{N} } .
+\end{gather}
+This method also called the occupation number representation. Here, we use harmonic oscillator since it is a good bridge between the first and the second quantized representations of quantum mechanics.
+We can integrate the symmetry property of the wavefunction by defining creation and annihilation operators for the i$^{\text{th}}$ state satisfying
+\begin{gather}
+	content...
+\end{gather}
+\end{document}

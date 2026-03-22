@@ -1,0 +1,48 @@
+INFO:  latexindent version 3.24.7, 2025-08-15, a script to indent .tex files
+       latexindent lives here: /usr/local/texlive/2025/texmf-dist/scripts/latexindent/
+       Fri Feb  6 10:38:46 2026
+       Filename: homework
+INFO:  Processing switches:
+       -wd|--overwriteIfDifferent: will overwrite ONLY if indented text is different
+INFO:  Directory for backup files and log file indent.log:
+       .
+INFO:  YAML settings read: defaultSettings.yaml
+       Reading defaultSettings.yaml from /usr/local/texlive/2025/texmf-dist/scripts/latexindent/defaultSettings.yaml
+INFO:  YAML reading settings
+       Home directory is /home/jremy
+       latexindent.pl didn't find indentconfig.yaml or .indentconfig.yaml
+       see all possible locations: https://latexindentpl.readthedocs.io/en/latest/sec-appendices.html#indentconfig-options)
+INFO:  -l switch used without filename, will search for the following files in turn:
+       localSettings.yaml,latexindent.yaml,.localSettings.yaml,.latexindent.yaml
+INFO:  YAML settings read: -l switch
+       Multiple localSettings found, separated by commas:
+       localSettings.yaml, latexindent.yaml, .localSettings.yaml, .latexindent.yaml
+WARN:  yaml file not found: localSettings.yaml not found. Proceeding without it.
+WARN:  yaml file not found: latexindent.yaml not found. Proceeding without it.
+WARN:  yaml file not found: .localSettings.yaml not found. Proceeding without it.
+WARN:  yaml file not found: .latexindent.yaml not found. Proceeding without it.
+INFO:  File extension work:
+       latexindent called to act upon homework without a file extension;
+       searching for files in the following order (see fileExtensionPreference):
+       homework.tex
+       homework.sty
+       homework.cls
+       homework.bib
+       homework.tex found!
+       Updated fileName to homework.tex
+INFO:  Phase 1: searching for objects
+INFO:  Phase 2: finding surrounding indentation
+INFO:  Phase 3: indenting objects
+INFO:  Phase 4: final indentation check
+INFO:  -wd switch active
+       Original body is *different* from indented body
+       activating overwrite switch, -w
+INFO:  Backup procedure (-w flag active):
+       ./homework.bak will be overwritten (see onlyOneBackUp)
+       Backing up homework.tex to ./homework.bak...
+       homework.tex will be overwritten after indentation
+INFO:  Output routine:
+       Overwriting file homework.tex
+       --------------
+INFO:  Please direct all communication/issues to:
+        https://github.com/cmhughes/latexindent.pl

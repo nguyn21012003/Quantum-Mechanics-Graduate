@@ -1,0 +1,394 @@
+\documentclass[a4paper]{article}
+%\usepackage[utf8]{vietnam}
+\usepackage[utf8]{inputenc}
+\usepackage{anyfontsize,fontsize}
+\changefontsize[13pt]{13pt}
+\usepackage{commath}
+\usepackage[d]{esvect}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{slashed,cancel}
+\usepackage{indentfirst}
+\usepackage{pdfpages}
+\usepackage{graphicx}
+\usepackage{upgreek}
+\usepackage{nccmath,nicematrix}
+\usepackage{mathtools}
+\usepackage{amsmath,systeme,amsthm,amsfonts}
+\usepackage[thinc]{esdiff}
+\usepackage{hyperref}
+\usepackage{bm,physics,bbold}
+\usepackage{fancyhdr}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhfoffset{0pt}
+\fancyfoot[L]{Theoretical Physics}
+\fancyfoot[R]{\thepage}
+
+
+
+\usepackage[most,many,breakable]{tcolorbox}
+\definecolor{mytheorembg}{HTML}{F2F2F9}
+\definecolor{mytheoremfr}{HTML}{00007B}
+
+\usepackage{geometry}
+\geometry{
+  a4paper,
+  tmargin=2cm,rmargin=1in,lmargin=1in,margin=0.85in,bmargin=2cm,footskip=.2in
+}
+
+\definecolor{doc}{RGB}{0,60,110}
+\definecolor{myg}{RGB}{56, 140, 70}
+\definecolor{myb}{RGB}{45, 111, 177}
+\definecolor{myr}{RGB}{199, 68, 64}
+\definecolor{mytheorembg}{HTML}{F2F2F9}
+\definecolor{mytheoremfr}{HTML}{00007B}
+\definecolor{mylemmabg}{HTML}{FFFAF8}
+\definecolor{mylemmafr}{HTML}{983b0f}
+\definecolor{mypropbg}{HTML}{f2fbfc}
+\definecolor{mypropfr}{HTML}{191971}
+\definecolor{myexamplebg}{HTML}{F2FBF8}
+\definecolor{myexamplefr}{HTML}{88D6D1}
+\definecolor{myexampleti}{HTML}{2A7F7F}
+\definecolor{mydefinitbg}{HTML}{E5E5FF}
+\definecolor{mydefinitfr}{HTML}{3F3FA3}
+\definecolor{notesgreen}{RGB}{0,162,0}
+\definecolor{myp}{RGB}{197, 92, 212}
+\definecolor{mygr}{HTML}{2C3338}
+\definecolor{myred}{RGB}{127,0,0}
+\definecolor{myyellow}{RGB}{169,121,69}
+\definecolor{myexercisebg}{HTML}{F2FBF8}
+\definecolor{myexercisefg}{HTML}{88D6D1}
+
+\newcommand{\image}[1]{
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=8.0cm,height=5.0cm]{pic/#1}
+  \label{#1}
+\end{figure}
+}
+\renewcommand{\l}{\ell}
+\newcommand{\dps}{\displaystyle}
+\newcommand{\mean}[1]{\langle{#1}\rangle}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\newcommand{\at}[2]{\bigg\rvert_{#1}^{#2} }
+
+\newcommand{\Qed}{\begin{flushright} \end{flushright}}
+
+\newcommand{\solve}[1]{\setlength{\parindent}{0cm}\textbf{\textit{Solution: }}\setlength{\parindent}{1cm}#1 \Qed}
+
+\renewcommand{\baselinestretch}{2.0}
+
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem{problem}{Problem}
+{%
+	enhanced,
+	breakable,
+	colback = mytheorembg,
+	frame hidden,
+	boxrule = 0sp,
+	borderline west = {2pt}{0pt}{mytheoremfr},
+	sharp corners,
+	detach title,
+	% before upper = \tcbtitle\par\smallskip,
+  before upper* = \tcbtitle\par\smallskip,
+	coltitle = mytheoremfr,
+	fonttitle = \bfseries\sffamily,
+	description font = \mdseries,
+	separator sign none,
+	segmentation style={solid, mytheoremfr},
+}
+{p}
+
+\newcommand{\mprob}[3]{%
+  \begin{problem}{#1}{#2}
+    #3
+  \end{problem}
+}
+
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem[number within=section]{theorem}{Theorem}
+{%
+	enhanced,
+	breakable,
+	colback = mytheorembg,
+	frame hidden,
+	boxrule = 0sp,
+	borderline west = {2pt}{0pt}{mytheoremfr},
+	sharp corners,
+	detach title,
+	before upper = \tcbtitle\par\smallskip,
+	coltitle = mytheoremfr,
+	fonttitle = \bfseries\sffamily,
+	description font = \mdseries,
+	separator sign none,
+	segmentation style={solid, mytheoremfr},
+}
+{th}
+
+%================================
+% DEFINITION BOX
+%================================
+\newtcbtheorem{definition}{Definition}{%
+  enhanced,
+  before skip=2mm,
+  after skip=2mm,
+  colback=red!5,
+  colframe=red!80!black,
+  boxrule=0.5mm,
+  attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
+  boxed title style={
+    colback=red!75!black,
+    frame code={
+      \path[fill=tcbcolback]
+        ([yshift=-1mm,xshift=-1mm]frame.north west)
+        arc[start angle=0,end angle=180,radius=1mm]
+        ([yshift=-1mm,xshift=1mm]frame.north east)
+        arc[start angle=180,end angle=0,radius=1mm];
+      \path[left color=tcbcolback!60!black,
+            right color=tcbcolback!60!black,
+            middle color=tcbcolback!80!black]
+        ([xshift=-2mm]frame.north west) --
+        ([xshift=2mm]frame.north east)
+        [rounded corners=1mm] --
+        ([xshift=1mm,yshift=-1mm]frame.north east) --
+        (frame.south east) --
+        (frame.south west) --
+        ([xshift=-1mm,yshift=-1mm]frame.north west)
+        -- cycle;
+    },
+  },
+  fonttitle=\bfseries,
+}{def}
+\newcommand{\dfn}[2]{%
+  \begin{definition}{#1}{}
+  #2
+  \end{definition}
+}
+
+%================================
+% Proof
+%================================
+\newenvironment{myproof}[1][\proofname]{%
+  \proof[\bfseries Proof: #1]%
+  \par\nobreak\smallskip
+}{\endproof}
+
+\newcommand{\pf}[2]{%
+  \begin{myproof}[#1]
+  #2
+  \end{myproof}
+}
+
+%================================
+% NOTE BOX
+%================================
+
+\usetikzlibrary{arrows,calc,shadows.blur}
+\tcbuselibrary{skins}
+\newtcolorbox{note}[1][]{%
+	enhanced jigsaw,
+	colback=gray!20!white,%
+	colframe=gray!80!black,
+	size=small,
+	boxrule=1pt,
+	title=\textbf{Note:},
+	halign title=flush center,
+	coltitle=black,
+	breakable,
+	drop shadow=black!50!white,
+	attach boxed title to top left={xshift=1cm,yshift=-\tcboxedtitleheight/2,yshifttext=-\tcboxedtitleheight/2},
+	minipage boxed title=1.5cm,
+	boxed title style={%
+		colback=white,
+		size=fbox,
+		boxrule=1pt,
+		boxsep=2pt,
+		underlay={%
+		\coordinate (dotA) at ($(interior.west) + (-0.5pt,0)$);
+		\coordinate (dotB) at ($(interior.east) + (0.5pt,0)$);
+		\begin{scope}
+						\clip (interior.north west) rectangle ([xshift=3ex]interior.east);
+						\filldraw [white, blur shadow={shadow opacity=60, shadow yshift=-.75ex}, rounded corners=2pt] (interior.north west) rectangle (interior.south east);
+					\end{scope}
+					\begin{scope}[gray!80!black]
+						\fill (dotA) circle (2pt);
+						\fill (dotB) circle (2pt);
+					\end{scope}
+				},
+		},
+	#1,
+}
+\newcommand{\nt}[1]{\begin{note}#1\end{note}}
+
+\title{\Huge{A solution on Quantum Mechanics}}
+
+\hypersetup{
+  colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,
+	urlcolor=blue!70!red,
+  pdftitle={QM1},
+}
+
+\urlstyle{same}
+\renewcommand{\arraystretch}{0.7}
+\begin{document}
+\setlength{\parindent}{20pt}
+\newpage
+\author{Tran Khoi Nguyen \\ Theoretical Physics}
+\maketitle
+\thispagestyle{fancy}
+% \tableofcontents
+
+\section*{Problem sheet 1}
+
+\begin{problem}{R. Littlejohn, Mathematical Formalism, Page 33}{p1}
+Consider the $2\times2$ matrices
+
+\begin{gather*}
+	I = 
+	\begin{pmatrix}
+		1 & 0  \\
+		0 & 1
+	\end{pmatrix},
+	\sigma_{x} = 
+	\begin{pmatrix}
+		0 & 1  \\
+		1 & 0
+	\end{pmatrix},
+	\sigma_{y} = 
+	\begin{pmatrix}
+		0 & -i \\
+		i & 0
+	\end{pmatrix},
+	\sigma_{z} = 
+	\begin{pmatrix}
+		1 & 0   \\
+		0 & -1
+	\end{pmatrix}.
+\end{gather*}
+\begin{itemize}
+	\item[a)] Show that
+	      \begin{gather*}
+		      \sigma_{i} \sigma_{j} = \delta_{ij} + i \epsilon_{ijk} \sigma_{k},
+	      \end{gather*}
+\end{itemize}
+\end{problem}
+\solve{
+	(a) \quad Let us denote that  $\sigma_{x} = \sigma_{1}$, $\sigma_{y} = \sigma_{2}$, $\sigma_{z} = \sigma_{3}$. One can obtain the relation between $\sigma_{i}$ and $\sigma_{j}$ by
+	\begin{gather}
+		\sigma_{i} \sigma_{i} = \mathbf{1},
+	\end{gather}
+	\begin{gather}
+		\sigma_{i} \sigma_{j} = - \sigma_{j} \sigma_{i},
+	\end{gather}
+	When $i = j$, one simply have
+	\begin{gather}
+		\sigma_{i} \sigma_{j} = \mathbf{1},
+	\end{gather}
+	\begin{gather}
+		\sigma_{x} \sigma_{y} = 
+		\begin{pmatrix}
+			0 & 1  \\
+			1 & 0
+		\end{pmatrix}
+		\begin{pmatrix}
+			0 & -i \\
+			i & 0
+		\end{pmatrix}
+		= 
+		\begin{pmatrix}
+			i & 0   \\
+			0 & -i
+		\end{pmatrix}
+		= i
+		\begin{pmatrix}
+			1 & 0   \\
+			0 & -1
+		\end{pmatrix}
+	\end{gather}
+	\begin{gather}
+		\sigma_{x} \sigma_{z} = 
+		\begin{pmatrix}
+			0 & 1  \\
+			1 & 0
+		\end{pmatrix}
+		\begin{pmatrix}
+			0 & -i \\
+			i & 0
+		\end{pmatrix}
+		= 
+		\begin{pmatrix}
+			i & 0   \\
+			0 & -i
+		\end{pmatrix}
+	\end{gather}
+	
+	
+	
+}
+\begin{problem}{Homework, Problem 1}{p2}
+Consider a harmonic oscillator. Find $a^{\dagger}(t), a(t)$.
+\begin{gather*}
+	x(t) = x(0) \cos \omega t + \frac{p(0)}{m \omega} \sin \omega t,\\
+	p(t) = p(0) \cos \omega t - m \omega x(0) \sin \omega t.
+\end{gather*}
+\end{problem}
+
+\solve{
+	We first start with the equation of motion in the Heisenberg picture of ladder operators
+	\begin{equation}
+		\begin{aligned}
+			\frac{d a_{\text{H}}}{dt}           & = \frac{i}{\hbar} \left[H,a_{\text{H}}\right],             \\
+			\frac{d a_{\text{H}}^{\dagger}}{dt} & = \frac{i}{\hbar} \left[H, a_{\text{H}}^{\dagger}\right],
+		\end{aligned}
+		\label{eq: Equation of motion in Heisenberg picture of ladder operators}
+	\end{equation}
+	where the Hamiltonian is defined by 
+	\begin{gather}
+		H = \hbar \omega (a_{\text{H}}^{\dagger} a_{\text{H}}  + \frac{1}{2}).
+	\end{gather}
+	In particular,
+	\begin{equation}
+		\begin{aligned}
+			\frac{d a}{dt}
+			 & =i \left[\omega(a^{\dagger} a + \frac{1}{2}), a\right] = i \omega \left( a^{\dagger} \left[a,a\right] + [a^{\dagger},a] a\right) = -i \omega a, \\
+			\frac{d a^{\dagger}}{dt}
+			 & = i \left[\omega(a^{\dagger} a + \frac{1}{2}), a^{\dagger}\right] = i \omega \left( a [a^{\dagger}, a^{\dagger}] + [a, a^{\dagger}] a^{\dagger} \right) = i \omega a^{\dagger} .
+		\end{aligned}
+	\end{equation}
+	Therefore, the ladder operators in Heisenberg picture reads
+	\begin{gather}
+		a(t) = a(0) e^{-i \omega t} ,\\
+		a^{\dagger}(t) = a^{\dagger}(0) e^{i \omega t}
+		\label{eq: a(t) adagger(t) 1}
+	\end{gather}
+	%On the other hand, the ladder operators in Heisenberg picture can be written as
+	%\begin{gather}
+	%	a_{H}(t) = e^{i H t} a_{S} e^{- i H t}, \\
+	%	a^{\dagger}_{H}(t) = e^{i H t} a_{S}^{\dagger} e^{- i H t}.
+	%\end{gather}
+	%Using Taylor's expansion up to second order for $e^{- i H t}$  w.r.t $t$ , one can obtain
+	%\begin{equation}
+	%	\begin{aligned}
+	%		a_{H}(t) = e^{i H t} a_{S}(1 + i H t - \frac{1}{2}H^{2} t^{2} + \mathcal{O}(t)), \\
+	%	\end{aligned}
+	%\end{equation}
+	Using these results, we can also find the time evolution of the position and momentum operators. In particular,
+	\begin{gather}
+		x_{\text{H}}(t) = \sqrt{\frac{\hbar}{2 m \omega}} \left(a(t) + a^{\dagger}(t)\right) = \sqrt{\frac{\hbar}{2 m \omega}} \left(a(0) e^{-i \omega t} + a^{\dagger}(0) e^{i \omega t}\right) , \\
+		p_{\text{H}}(t) = - i \sqrt{\frac{m \hbar \omega}{2}} ( a(t) - a^{\dagger}(t)) =  - i \sqrt{\frac{m \hbar \omega}{2}} \left(a(0) e^{-i \omega t} + a^{\dagger}(0) e^{i \omega t}\right). \\
+	\end{gather}
+	The initial conditions
+	\begin{gather}
+		a(t =0) = a = \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) + \frac{i}{m \omega} p(0) \right) , \\
+		a(t =0)^{\dagger} = a^{\dagger} = \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) - \frac{i}{m \omega} p(0) \right) .
+	\end{gather}
+}
+
+\end{document}

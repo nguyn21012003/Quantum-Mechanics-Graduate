@@ -1,0 +1,992 @@
+\documentclass[a4paper]{article}
+%\usepackage[utf8]{vietnam}
+\usepackage[utf8]{inputenc}
+\usepackage{anyfontsize,fontsize}
+\changefontsize[13pt]{13pt}
+\usepackage{commath}
+\usepackage[d]{esvect}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{slashed,cancel}
+\usepackage{indentfirst}
+\usepackage{pdfpages}
+\usepackage{graphicx}
+\usepackage{upgreek}
+\usepackage{nccmath,nicematrix}
+\usepackage{mathtools}
+\usepackage{amsmath,systeme,amsthm,amsfonts}
+\usepackage[thinc]{esdiff}
+\usepackage{hyperref}
+\usepackage{bm,physics,bbold}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhfoffset{0pt}
+\fancyfoot[L]{Theoretical Physics}
+\fancyfoot[R]{\thepage}
+
+
+
+\usepackage[most,many,breakable]{tcolorbox}
+\definecolor{mytheorembg}{HTML}{F2F2F9}
+\definecolor{mytheoremfr}{HTML}{00007B}
+\definecolor{main}{HTML}{000000} 
+\definecolor{sub}{HTML}{000000 }
+\newtcolorbox{boxB}{
+	fontupper = \bf\color{sub},
+	boxrule = 1.5pt,
+	colframe = main,
+	rounded corners,
+	arc = 5pt
+}
+
+\usepackage{geometry}
+\geometry{left=0.75in, right=0.75in, top=1in, bottom=1in,includehead,includefoot}
+\setlength{\columnsep}{7mm}
+
+\definecolor{doc}{RGB}{0,60,110}
+\definecolor{myg}{RGB}{56, 140, 70}
+\definecolor{myb}{RGB}{45, 111, 177}
+\definecolor{myr}{RGB}{199, 68, 64}
+\definecolor{mytheorembg}{HTML}{F2F2F9}
+\definecolor{mytheoremfr}{HTML}{00007B}
+\definecolor{mylemmabg}{HTML}{FFFAF8}
+\definecolor{mylemmafr}{HTML}{983b0f}
+\definecolor{mypropbg}{HTML}{f2fbfc}
+\definecolor{mypropfr}{HTML}{191971}
+\definecolor{myexamplebg}{HTML}{F2FBF8}
+\definecolor{myexamplefr}{HTML}{88D6D1}
+\definecolor{myexampleti}{HTML}{2A7F7F}
+\definecolor{mydefinitbg}{HTML}{E5E5FF}
+\definecolor{mydefinitfr}{HTML}{3F3FA3}
+\definecolor{notesgreen}{RGB}{0,162,0}
+\definecolor{myp}{RGB}{197, 92, 212}
+\definecolor{mygr}{HTML}{2C3338}
+\definecolor{myred}{RGB}{127,0,0}
+\definecolor{myyellow}{RGB}{169,121,69}
+\definecolor{myexercisebg}{HTML}{F2FBF8}
+\definecolor{myexercisefg}{HTML}{88D6D1}
+
+\newcommand{\image}[1]{
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=8.0cm,height=5.0cm]{pic/#1}
+  \label{#1}
+\end{figure}
+}
+\renewcommand{\l}{\ell}
+\newcommand{\dps}{\displaystyle}
+\newcommand{\mean}[1]{\langle{#1}\rangle}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\newcommand{\at}[2]{\bigg\rvert_{#1}^{#2} }
+
+\newcommand{\Qed}{\begin{flushright} \end{flushright}}
+
+\newcommand{\solve}[1]{\setlength{\parindent}{0cm}\textbf{\textit{Solution: }}\setlength{\parindent}{1cm}#1 \Qed}
+
+\renewcommand{\baselinestretch}{2.0}
+
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem{problem}{Problem}
+{%
+	enhanced,
+	breakable,
+	colback = mytheorembg,
+	frame hidden,
+	boxrule = 0sp,
+	borderline west = {2pt}{0pt}{mytheoremfr},
+	sharp corners,
+	detach title,
+	% before upper = \tcbtitle\par\smallskip,
+  before upper* = \tcbtitle\par\smallskip,
+	coltitle = mytheoremfr,
+	fonttitle = \bfseries\sffamily,
+	description font = \mdseries,
+	separator sign none,
+	segmentation style={solid, mytheoremfr},
+}
+{p}
+
+\newcommand{\mprob}[3]{%
+  \begin{problem}{#1}{#2}
+    #3
+  \end{problem}
+}
+
+\tcbuselibrary{theorems,skins,hooks}
+\newtcbtheorem[number within=section]{theorem}{Theorem}
+{%
+	enhanced,
+	breakable,
+	colback = mytheorembg,
+	frame hidden,
+	boxrule = 0sp,
+	borderline west = {2pt}{0pt}{mytheoremfr},
+	sharp corners,
+	detach title,
+	before upper = \tcbtitle\par\smallskip,
+	coltitle = mytheoremfr,
+	fonttitle = \bfseries\sffamily,
+	description font = \mdseries,
+	separator sign none,
+	segmentation style={solid, mytheoremfr},
+}
+{th}
+
+%================================
+% DEFINITION BOX
+%================================
+\newtcbtheorem{definition}{Definition}{%
+  enhanced,
+  before skip=2mm,
+  after skip=2mm,
+  colback=red!5,
+  colframe=red!80!black,
+  boxrule=0.5mm,
+  attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
+  boxed title style={
+    colback=red!75!black,
+    frame code={
+      \path[fill=tcbcolback]
+        ([yshift=-1mm,xshift=-1mm]frame.north west)
+        arc[start angle=0,end angle=180,radius=1mm]
+        ([yshift=-1mm,xshift=1mm]frame.north east)
+        arc[start angle=180,end angle=0,radius=1mm];
+      \path[left color=tcbcolback!60!black,
+            right color=tcbcolback!60!black,
+            middle color=tcbcolback!80!black]
+        ([xshift=-2mm]frame.north west) --
+        ([xshift=2mm]frame.north east)
+        [rounded corners=1mm] --
+        ([xshift=1mm,yshift=-1mm]frame.north east) --
+        (frame.south east) --
+        (frame.south west) --
+        ([xshift=-1mm,yshift=-1mm]frame.north west)
+        -- cycle;
+    },
+  },
+  fonttitle=\bfseries,
+}{def}
+\newcommand{\dfn}[2]{%
+  \begin{definition}{#1}{}
+  #2
+  \end{definition}
+}
+
+%================================
+% Proof
+%================================
+\newenvironment{myproof}[1][\proofname]{%
+  \proof[\bfseries Proof: #1]%
+  \par\nobreak\smallskip
+}{\endproof}
+
+\newcommand{\pf}[2]{%
+  \begin{myproof}[#1]
+  #2
+  \end{myproof}
+}
+
+%================================
+% NOTE BOX
+%================================
+
+\usetikzlibrary{arrows,calc,shadows.blur}
+\tcbuselibrary{skins}
+\newtcolorbox{note}[1][]{%
+	enhanced jigsaw,
+	colback=gray!20!white,%
+	colframe=gray!80!black,
+	size=small,
+	boxrule=1pt,
+	title=\textbf{Note:},
+	halign title=flush center,
+	coltitle=black,
+	breakable,
+	drop shadow=black!50!white,
+	attach boxed title to top left={xshift=1cm,yshift=-\tcboxedtitleheight/2,yshifttext=-\tcboxedtitleheight/2},
+	minipage boxed title=1.5cm,
+	boxed title style={%
+		colback=white,
+		size=fbox,
+		boxrule=1pt,
+		boxsep=2pt,
+		underlay={%
+		\coordinate (dotA) at ($(interior.west) + (-0.5pt,0)$);
+		\coordinate (dotB) at ($(interior.east) + (0.5pt,0)$);
+		\begin{scope}
+						\clip (interior.north west) rectangle ([xshift=3ex]interior.east);
+						\filldraw [white, blur shadow={shadow opacity=60, shadow yshift=-.75ex}, rounded corners=2pt] (interior.north west) rectangle (interior.south east);
+					\end{scope}
+					\begin{scope}[gray!80!black]
+						\fill (dotA) circle (2pt);
+						\fill (dotB) circle (2pt);
+					\end{scope}
+				},
+		},
+	#1,
+}
+\newcommand{\nt}[1]{\begin{note}#1\end{note}}
+
+\title{\Huge{A solution on Quantum Mechanics}}
+
+\hypersetup{
+  colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,
+	urlcolor=blue!70!red,
+  pdftitle={QM1},
+}
+
+\urlstyle{same}
+%\renewcommand{\arraystretch}{0.7}
+\begin{document}
+\setlength{\parindent}{20pt}
+\newpage
+\author{Tran Khoi Nguyen \\ Theoretical Physics}
+\maketitle
+\thispagestyle{fancy}
+% \tableofcontents
+
+\section*{Problem sheet 1}
+
+\begin{problem}{R. Littlejohn, Mathematical Formalism, Page 33}{p1}
+Consider the $2\times2$ matrices
+
+\begin{gather*}
+	I = 
+	\begin{pmatrix}
+		1 & 0  \\
+		0 & 1
+	\end{pmatrix},
+	\sigma_{x} = 
+	\begin{pmatrix}
+		0 & 1  \\
+		1 & 0
+	\end{pmatrix},
+	\sigma_{y} = 
+	\begin{pmatrix}
+		0 & -i \\
+		i & 0
+	\end{pmatrix},
+	\sigma_{z} = 
+	\begin{pmatrix}
+		1 & 0   \\
+		0 & -1
+	\end{pmatrix}.
+\end{gather*}
+\begin{itemize}
+	\item[a)] Show that
+	      \begin{gather*}
+		      \sigma_{i} \sigma_{j} = \delta_{ij} + i \epsilon_{ijk} \sigma_{k},
+	      \end{gather*}
+\end{itemize}
+\end{problem}
+\solve{
+	(a) \quad Let us denote that  $\sigma_{x} = \sigma_{1}$, $\sigma_{y} = \sigma_{2}$, $\sigma_{z} = \sigma_{3}$. One can obtain the relation between $\sigma_{i}$ and $\sigma_{j}$ by
+	\begin{gather}
+		\sigma_{i} \sigma_{i} = \mathbf{1},
+	\end{gather}
+	\begin{gather}
+		\sigma_{i} \sigma_{j} = - \sigma_{j} \sigma_{i},
+	\end{gather}
+	When $i = j$, one simply have
+	\begin{gather}
+		\sigma_{i} \sigma_{j} = \mathbf{1},
+	\end{gather}
+	\begin{gather}
+		\sigma_{x} \sigma_{y} = 
+		\begin{pmatrix}
+			0 & 1  \\
+			1 & 0
+		\end{pmatrix}
+		\begin{pmatrix}
+			0 & -i \\
+			i & 0
+		\end{pmatrix}
+		= 
+		\begin{pmatrix}
+			i & 0   \\
+			0 & -i
+		\end{pmatrix}
+		= i
+		\begin{pmatrix}
+			1 & 0   \\
+			0 & -1
+		\end{pmatrix}
+	\end{gather}
+	\begin{gather}
+		\sigma_{x} \sigma_{z} = 
+		\begin{pmatrix}
+			0 & 1  \\
+			1 & 0
+		\end{pmatrix}
+		\begin{pmatrix}
+			0 & -i \\
+			i & 0
+		\end{pmatrix}
+		= 
+		\begin{pmatrix}
+			i & 0   \\
+			0 & -i
+		\end{pmatrix}
+	\end{gather}
+	(c) \quad
+	Setting that
+	\begin{gather}
+		M =
+		\begin{pNiceMatrix}
+			m_{11} & m_{12} \\
+			m_{21} & m_{22} \\
+		\end{pNiceMatrix}.
+	\end{gather}
+	One can write $M$ as
+	\begin{equation}
+		\begin{aligned}
+			M 
+			&= a \mathbf{1}+ b_{x} \sigma_{x} + b_{y} \sigma_{y} + b_{z} \sigma_{z} \\
+			& = a
+			\begin{pmatrix}
+				1 & 0 \\
+				0 & 1
+			\end{pmatrix}
+			+ b_{x}
+			\begin{pmatrix}
+				0 & 1  \\
+				1 & 0
+			\end{pmatrix}
+			+
+			b_{y}
+			\begin{pmatrix}
+				0 & -i   \\
+				i & 0
+			\end{pmatrix}
+			+b_{z}
+			\begin{pmatrix}
+				1 & 0   \\
+				0 & -1
+			\end{pmatrix}
+		\end{aligned}.
+	\end{equation}
+	Therefore
+	\begin{gather}
+		\begin{pNiceMatrix}
+			m_{11} & m_{12} \\
+			m_{21} & m_{22} \\
+		\end{pNiceMatrix}
+		=
+		\begin{pNiceMatrix}
+			a + b_{z} & b_{x} - i b_{y} \\
+			b_{x} + i b_{y} & a - b_{z} \\
+		\end{pNiceMatrix}.
+	\end{gather}
+	One can have the relation between $m_{ij}$ and $a$, $\mathbf{b}$
+	\begin{gather}
+		m_{11} = a + b_{z} ,\\
+		m_{22} = a - b_{z} ,\\
+		m_{12} = b_{x} - i b_{y} ,\\
+		m_{21} = b_{x} + i b_{y} .
+	\end{gather}
+	Hence
+	\begin{gather}
+		a = \frac{m_{11} + m_{22}}{2} = \frac{1}{2} \Tr(M),\\
+		b_{z} = \frac{m_{11} - m_{22}}{2},\\
+		b_{x} = \frac{m_{12} + m_{21}}{2} ,\\
+		b_{y} = i \frac{m_{12} - m_{21}}{2} .
+	\end{gather}
+	Therefore, with arbitrary $\left\{ m_{ij} \right\}$, one is always able to find a unique set of coefficients $a, \mathbf{b}$. Thus, any 2$\times$2 matrices can be represented in terms of Pauli matrices.
+	
+	\noindent If $a,\mathbf{b}$ are real numbers, then 
+	\begin{equation}
+		\begin{aligned}
+			M^{\dagger}
+			& = a (\mathbf{1})^{\dagger} + b_{x} (\sigma_{x})^{\dagger} + b_{y} (\sigma_{y})^{\dagger} + b_{z} (\sigma_{z})^{\dagger} \\
+			& =  a \mathbf{1}+ b_{x} \sigma_{x} + b_{y} \sigma_{y} + b_{z} \sigma_{z} = M,
+		\end{aligned}
+	\end{equation}
+	where
+	\begin{gather}
+		\sigma_{x}^{\dagger} = (\sigma_{x}^{*})^{T} = \sigma_{x},
+		\sigma_{y}^{\dagger} = (\sigma_{y}^{*})^{T} = \sigma_{y},
+		\sigma_{z}^{\dagger} = (\sigma_{z}^{*})^{T} = \sigma_{z}.
+	\end{gather}
+	(d) \quad Suppose $M$ is non-zero in $(r,s)$ slot. In particular
+	\begin{gather}
+		M = 
+		\begin{pNiceMatrix}
+			1 & 0 \\
+			0 & 0
+		\end{pNiceMatrix},
+		\begin{pNiceMatrix}
+			0 & 1 \\
+			0 & 0
+		\end{pNiceMatrix},
+		\begin{pNiceMatrix}
+			0 & 0 \\
+			1 & 0
+		\end{pNiceMatrix},
+		\begin{pNiceMatrix}
+			0 & 0 \\
+			0 & 1
+		\end{pNiceMatrix}
+	\end{gather}
+	Setting that
+	\begin{gather}
+		a = \frac{1}{2} \Tr (M) = \frac{1}{2} \sum_{i}M_{ii},
+	\end{gather}
+	where 
+	\begin{gather}
+		M_{ij} = \delta_{i,r} \delta_{j,s}
+	\end{gather}
+	Hence
+	\begin{gather}
+		a = \frac{1}{2} \sum_{i} \delta_{i,r} \delta_{i,s}.
+	\end{gather}
+	$a$ is non-zero when $ i = r$ and $i = s$, this means $r = s$. Thus, 
+	\begin{gather}
+		a = \frac{1}{2} \delta_{r,r}.
+	\end{gather}
+	Given 
+	\begin{equation}
+		\begin{aligned}
+			M 
+			&= a \mathbf{1} + \mathbf{b} \cdot \boldsymbol{\sigma} \\
+			\Rightarrow M \sigma_{k} &= a \mathbf{1} \sigma_{k} + \left(\mathbf{b} \cdot \boldsymbol{\sigma}\right) \sigma_{k} \\
+			\Rightarrow \Tr(M \sigma_{k}) & = \Tr( a \mathbf{1} \sigma_{k} + \sigma_{k} \left(\mathbf{b} \cdot \boldsymbol{\sigma}\right) \sigma_{k} ) \\
+			&= \underbrace{\Tr(a \sigma_{k})}_{0} + \underbrace{\Tr(\left(\mathbf{b} \cdot \boldsymbol{\sigma}\right) \sigma_{k} )}_{\sum_{j} b_{j} \Tr(\sigma_{j} \sigma_{k})}.
+		\end{aligned}
+	\end{equation}
+	Using the orthogonality of Pauli matrices, one can have
+	\begin{gather}
+		\Tr(\sigma_{i} \sigma_{j}) = 2 \delta_{i,j}.
+	\end{gather}
+	Therefore
+	\begin{gather}
+		\Tr(M\sigma_{k})= \sum_{j} b_{j} \Tr(\sigma_{j} \sigma_{k}) = 2 \sum_{j} b_{j} \delta_{j,k} = 2 b_{k} \\
+		\Rightarrow b_{k} = \frac{1}{2} \Tr(M \sigma_{k}) = \frac{1}{2} \sum_{j}^{r}\delta_{j,r} \delta_{j,s}  ( \sigma_{k} )_{jj} = \frac{1}{2} (\sigma_{k})_{sr}. 
+	\end{gather}
+	Therefore, one can obtain the $M$ matrix 
+	\begin{equation}
+		\begin{aligned}
+			M_{rs} 
+			&= \frac{1}{2} \delta_{r,r} + \frac{1}{2}\sum_{k} (\sigma_{k})_{sr} \sigma_{k},
+		\end{aligned}
+	\end{equation}
+	where $k = x,y,z$ and $j,r,s = 1,2$.
+}
+\begin{problem}{Problem 5, Littlejohn, page 35}{p3}
+	continue
+\end{problem}
+\solve{
+a) \quad
+Given $\left[A,A^{\dagger}\right] = A A^{\dagger} - A^{\dagger}A = 0$. 
+\begin{gather}
+	 A \ket{u} =  a \ket{u} \\
+	 \Leftrightarrow A^{2} \ket{u}^{2} = a^{2} \ket{u}^{2}
+\end{gather}
+\begin{gather}
+	\bra{u} A A^{\dagger} \ket{u} = 
+\end{gather}
+}
+\begin{problem}{Problem 4, Littlejohn, page 33}{p3}
+	\begin{itemize}
+		\item Show that 
+		\begin{gather*}
+			\bra{\psi}( \ketbra{a}{b}) = \braket{\psi}{a} \bra{b}.
+		\end{gather*}
+		\item Prove
+		\begin{gather*}
+			\bra{\phi} A^{\dagger} \ket{\psi} = (\bra{\psi} A \ket{\phi})^{*}, \\
+			(AB)^{\dagger} = B^{\dagger} A^{\dagger} ,\\
+			( \ketbra{a}{b})^{\dagger}  = \ketbra{b}{a}.
+		\end{gather*}
+		\item Prove that the product of two operators Hermitian is Hermitian iff they commute.
+		\item Show that
+		\begin{gather*}
+			\Tr(\ketbra{a}{b}) = \braket{b}{a}.
+		\end{gather*}
+	\end{itemize}
+\end{problem}
+\solve{
+(a) \quad Given
+\begin{equation}
+	\begin{aligned}
+		(\ketbra{a}{b}) \ket{\psi} & = \ket{a} \braket{b}{\psi} \\
+		\Leftrightarrow \left[(\ketbra{a}{b}) \ket{\psi} \right]^{\dagger}& = \left[\ket{a} \braket{b}{\psi}\right]^{\dagger} \\ 
+		\Leftrightarrow \bra{\psi} (\ketbra{b}{a}) & = \braket{\psi}{b} \bra{a} .
+	\end{aligned}
+\end{equation}
+Changing $b \leftrightarrow a$, one can have
+\begin{gather}
+	\bra{\psi} (\ketbra{a}{b}) = \braket{\psi}{a} \bra{b} .
+\end{gather}
+(b) \quad Given
+\begin{equation}
+	\begin{aligned}
+		A \ket{\psi} &= \lambda \ket{\psi} \\
+		\Rightarrow \bra{\psi} A^{\dagger} &= \bra{\psi}\lambda^{*}.
+	\end{aligned}
+\end{equation}
+Therefore
+\begin{gather}
+	\bra{\phi}A \ket{\psi} = \bra{\phi} \lambda \ket{\psi} ,
+\end{gather}
+and 
+\begin{gather}
+	\bra{\psi} A^{\dagger} \ket{\phi} = \bra{\psi} \lambda^{*} \ket{\phi} = ( \bra{\phi}A \ket{\psi} )^{\dagger}.
+\end{gather}
+We have $A,B$ are linear operators, both act on $\ket{\psi}$
+\begin{equation}
+	\begin{aligned}
+		AB \ket{\psi} &= A (B \ket{\psi}) \\
+		\Rightarrow
+		\left(AB \ket{\psi}\right)^{\dagger} &= \left(A (B \ket{\psi})\right)^{\dagger} = \left(\bra{\psi} B^{\dagger} \right) A^{\dagger} \\
+		\Rightarrow \bra{\psi} (AB)^{\dagger} &= (\bra{\psi} B^{\dagger}) A^{\dagger}.
+	\end{aligned}
+\end{equation}
+Therefore
+\begin{gather}
+	(AB)^{\dagger} = B^{\dagger}A^{\dagger}.
+\end{gather}
+We have $\ketbra{a}{b}$ is outer product acting on $A$
+\begin{equation}
+	\begin{aligned}
+		 \ketbra{a}{b} A &= \ket{a} (\bra{b} A) \\
+		 \Rightarrow (\ketbra{a}{b} A)^{\dagger} &= A^{\dagger} \ketbra{b}{a} \\
+		\Rightarrow A^{\dagger} ( \ketbra{a}{b})^{\dagger} & = A^{\dagger} \ketbra{b}{a}.
+	\end{aligned}
+\end{equation}
+Therefore
+\begin{gather}
+	( \ketbra{a}{b})^{\dagger}  = \ketbra{b}{a}.
+\end{gather}
+(d) \quad Given
+\begin{gather}
+	\ket{a} = 
+	\begin{pNiceMatrix}
+		a_{1} \\
+		a_{2} \\
+		\vdots \\
+		a_{N-1} \\
+		a_{N} \\
+	\end{pNiceMatrix} \quad
+	\text{and} \quad
+	\bra{b} =
+	\begin{pNiceMatrix}
+		b_{1} & b_{2} &\cdots & b_{N-1} & b_{N}.
+	\end{pNiceMatrix}
+\end{gather}
+Therefore
+\begin{gather}
+	\ket{a} \bra{b} = 
+	\begin{pNiceMatrix}
+		a_{1} b_{1} & a_{1} b_{2} & \cdots & a_{1} b_{N-1} & a_{1} b_{N} \\
+		a_{2} b_{1} & a_{2} b_{2} & \cdots & a_{2} b_{N-1} & a_{2} b_{N} \\
+		\vdots & \vdots & \ddots & \vdots & \vdots \\
+		a_{N} b_{1} & a_{N} b_{2} & \cdots & a_{N} b_{N-1} & a_{N} b_{N}
+	\end{pNiceMatrix},
+\end{gather}
+hence,
+\begin{gather}
+	\Tr( \ketbra{a}{b} ) = \sum_{j}^{N} a_{j}b_{j}.
+\end{gather}
+While,
+\begin{gather}
+	\braket{a}{b} = \sum_{j}^{N} a_j b_{j}.
+\end{gather}
+One can obtain
+\begin{gather}
+	\Tr( \ketbra{a}{b} ) = \braket{a}{b} .
+\end{gather}
+}
+\begin{problem}{Homework, Problem 1}{p2}
+Consider a harmonic oscillator. Find $a^{\dagger}(t), a(t)$.
+\begin{gather*}
+	x(t) = x(0) \cos \omega t + \frac{p(0)}{m \omega} \sin \omega t,\\
+	p(t) = p(0) \cos \omega t - m \omega x(0) \sin \omega t.
+\end{gather*}
+\end{problem}
+
+
+
+\solve{
+	We first start with the equation of motion in the Heisenberg picture of ladder operators
+	\begin{equation}
+		\begin{aligned}
+			\frac{d a_{\text{H}}}{dt}           & = \frac{i}{\hbar} \left[H,a_{\text{H}}\right],             \\
+			\frac{d a_{\text{H}}^{\dagger}}{dt} & = \frac{i}{\hbar} \left[H, a_{\text{H}}^{\dagger}\right],
+		\end{aligned}
+		\label{eq: Equation of motion in Heisenberg picture of ladder operators}
+	\end{equation}
+	where the Hamiltonian is defined by 
+	\begin{gather}
+		H = \hbar \omega (a_{\text{H}}^{\dagger} a_{\text{H}}  + \frac{1}{2}).
+	\end{gather}
+	In particular,
+	\begin{equation}
+		\begin{aligned}
+			\frac{d a}{dt}
+			 & =i \left[\omega(a^{\dagger} a + \frac{1}{2}), a\right] = i \omega \left( a^{\dagger} \left[a,a\right] + [a^{\dagger},a] a\right) = -i \omega a,                                   \\
+			\frac{d a^{\dagger}}{dt}
+			 & = i \left[\omega(a^{\dagger} a + \frac{1}{2}), a^{\dagger}\right] = i \omega \left( a [a^{\dagger}, a^{\dagger}] + [a, a^{\dagger}] a^{\dagger} \right) = i \omega a^{\dagger} .
+		\end{aligned}
+	\end{equation}
+	Therefore, the ladder operators in Heisenberg picture reads
+	\begin{gather}
+		a(t) = a(0) e^{-i \omega t} ,\\
+		a^{\dagger}(t) = a^{\dagger}(0) e^{i \omega t}
+		\label{eq: a(t) adagger(t) 1}
+	\end{gather}
+	%On the other hand, the ladder operators in Heisenberg picture can be written as
+	%\begin{gather}
+	%	a_{H}(t) = e^{i H t} a_{S} e^{- i H t}, \\
+	%	a^{\dagger}_{H}(t) = e^{i H t} a_{S}^{\dagger} e^{- i H t}.
+	%\end{gather}
+	%Using Taylor's expansion up to second order for $e^{- i H t}$  w.r.t $t$ , one can obtain
+	%\begin{equation}
+	%	\begin{aligned}
+	%		a_{H}(t) = e^{i H t} a_{S}(1 + i H t - \frac{1}{2}H^{2} t^{2} + \mathcal{O}(t)), \\
+	%	\end{aligned}
+	%\end{equation}
+	Using these results, we can also find the time evolution of the position and momentum operators. In particular,
+	\begin{gather}
+		x_{\text{H}}(t) = \sqrt{\frac{\hbar}{2 m \omega}} \left(a(t) + a^{\dagger}(t)\right) = \sqrt{\frac{\hbar}{2 m \omega}} \left(a(0) e^{-i \omega t} + a^{\dagger}(0) e^{i \omega t}\right) , \\
+		p_{\text{H}}(t) = - i \sqrt{\frac{m \hbar \omega}{2}} ( a(t) - a^{\dagger}(t)) =  - i \sqrt{\frac{m \hbar \omega}{2}} \left(a(0) e^{-i \omega t} - a^{\dagger}(0) e^{i \omega t}\right). 
+	\end{gather}
+	The initial conditions
+	\begin{gather}
+		a(t =0) = a = \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) + \frac{i}{m \omega} p(0) \right) , \\
+		a^{\dagger}(t =0) = a^{\dagger} = \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) - \frac{i}{m \omega} p(0) \right) .
+	\end{gather}
+	Therefore, we have
+	\begin{equation}
+		\begin{aligned}
+			x_{\text{H}}(t) 
+			& = \sqrt{\frac{\hbar}{2 m \omega}} \left[ \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) + \frac{i}{m \omega} p(0) \right)  e^{-i \omega t} + \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) - \frac{i}{m \omega} p(0) \right) e^{i \omega t}\right] \\
+			& = x(0) \cos (\omega t) + \frac{p(0)}{m \omega} \sin (\omega t),
+		\end{aligned}
+	\end{equation}
+	and 
+	\begin{equation}
+		\begin{aligned}
+			p_{\text{H}}(t) 
+			& = - i \sqrt{\frac{m \hbar \omega}{2}} \left[ \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) + \frac{i}{m \omega} p(0) \right)  e^{-i \omega t} + \sqrt{\frac{m \omega}{2 \hbar}} \left( x(0) - \frac{i}{m \omega} p(0) \right) e^{i \omega t}\right] \\
+			& = -m \omega x(0) \sin (\omega t) + p(0) \cos (\omega t).
+		\end{aligned}
+	\end{equation}
+}
+\newpage
+\begin{problem}{Homework, Variational Method}{p5}
+	Remind the results for a hydrogen atom
+%	Năng lượng của nguyên tử Hydro được định nghĩa
+	\begin{gather*}
+		E_{n} = - \left[ \frac{m_{e}}{2 \hbar^{2}} \left( \frac{e^{2}}{4 \pi \epsilon_{0}} \right) \right] \frac{1}{n^{2}} = - \frac{\hbar^{2}}{2 m a^{2}} \frac{1}{n^{2}} = \frac{Z^{2} E_{1}}{n^{2}}, \quad n = 1,2,3,...
+	\end{gather*}
+	where
+	\begin{gather*}
+		a \equiv \frac{4 \pi \epsilon_{0} \hbar^{2}}{m_{e} e^{2}} = 0.529 \times 10^{-10} \;\text{m}.
+	\end{gather*}
+	Using trial wavefunction
+	\begin{gather*}
+		\psi_{100}(r, \theta, \phi) = \sqrt{\frac{Z^{3}}{\pi  a^{3} }} e^{-Zr/a},
+	\end{gather*}
+	and 
+	\begin{gather*}
+		V = \frac{q_{e}^{2}}{4 \pi \epsilon_{0}} \frac{1}{r}.
+	\end{gather*}
+\end{problem}
+\solve{
+(a) The eigenstates reads
+\begin{gather}
+	\Psi(\mathbf{r}_{1}, \mathbf{r}_{2}) = \psi_{100}(\mathbf{r}_{1}) \psi_{100}(\mathbf{r}_{2}) = \frac{Z^{3}}{\pi a^{3}} e^{-\frac{Z}{a}(r_{1} + r_{2})}.
+\end{gather}
+We start with the Hamiltonian for a two-electrons atom,
+\begin{gather}
+	H = -\frac{\hbar^{2}}{2m_{e}}( \nabla_{1}^{2} + \nabla_{2}^{2} )
+	- \frac{Ze^{2}}{4 \pi \epsilon_{0}}\left(\frac{1}{r_{1}} + \frac{1}{r_{2}}\right)
+	+ \frac{e^{2}}{4 \pi \epsilon_{0}} \frac{1}{|\mathbf{r}_{1} - \mathbf{r}_{2}|}.
+\end{gather}
+The expectation value of the Hamiltonian with respect to a trial wavefunction
+$\Psi$ is
+\begin{equation}
+	\langle H \rangle
+	= \int d \mathbf{r}_{1} d \mathbf{r}_{2}\,
+	\Psi^{*}  H  \Psi.
+\end{equation}
+The expectation value of the Hamiltonian is
+\begin{equation}
+	\langle H\rangle
+	= \langle T_1\rangle + \langle T_2\rangle
+	+ \langle V_{e-I}\rangle
+	+ \langle V_{e-e}\rangle .
+\end{equation}
+In particular,
+\begin{equation}
+	\begin{aligned}
+		\langle T_1\rangle + \langle T_2\rangle & = -\frac{\hbar^{2}}{2m_{e}} \left(\int \Psi^{*} \left( - \frac{2Z}{a r_{1}} + \frac{Z^{2}}{a^{2}} \right) \Psi d\mathbf{r}_{1} + \int \Psi^{*} \left( - \frac{2Z}{a r_{2}} + \frac{Z^{2}}{a^{2}} \right) \Psi d\mathbf{r}_{2}\right) \\
+		& = -\frac{\hbar^{2}}{2m_{e}} \Bigg( -\int \Psi^{*} \frac{2Z}{ar_{1}} \Psi  d\mathbf{r}_{1} + \frac{Z^{2}}{a^{2}} \int \Psi^{2} d\mathbf{r}_{1} - \int \Psi^{*} \frac{2Z}{ar_{2}} \Psi  d\mathbf{r}_{2} + \frac{Z^{2}}{a^{2}} \int \Psi^{2} d\mathbf{r}_{2}  \Bigg) \\
+		&= -\frac{\hbar^{2}}{2m_{e}} \left( - \frac{2Z}{a} \ev{\frac{1}{r_{1}}} + \frac{Z^{2}}{a^{2}} - \frac{2Z}{a} \ev{\frac{1}{r_{2}}} + \frac{Z^{2}}{a^{2}} \right) \\
+		&= - \frac{\hbar^{2}}{2m_{e}} \left( - \frac{2Z^{2}}{a^{2}} \right) =  \frac{\hbar^{2}}{2m_{e}a^{2}} 2Z^{2}= 2 Z^{2} E_{1} > 0,
+	\end{aligned}
+\end{equation}
+note that
+\begin{equation}
+	\begin{aligned}
+		\nabla_{1}^{2} \Psi 
+		&= \frac{1}{r_{1}^{2}} \frac{\partial}{\partial r_{1}} \left( r_{1}^{2} \frac{\partial}{\partial r_{1}} \Psi\right) \\
+		&= \frac{1}{r_{1}^{2}} \left( 2r_{1} \frac{\partial}{\partial r_{1}} \Psi + r_{1}^{2}\frac{\partial^{2}}{\partial r_{1}^{2}} \Psi \right) \\
+		&= \left( - \frac{2Z}{a r_{1}} + \frac{Z^{2}}{a^{2}} \right) \Psi ,
+	\end{aligned}
+\end{equation}
+and
+\begin{gather}
+	\ev{\frac{1}{r}} = \frac{Z}{a}.
+\end{gather}
+The interaction electron and Ion term has the form
+\begin{equation}
+	\begin{aligned}
+		\langle V_{e-I}\rangle  
+		& = \frac{Ze^{2}}{4 \pi \epsilon_{0}} \int \Psi^{*} \left(\frac{1}{r_{1}} + \frac{1}{r_{2}}\right) \Psi d \mathbf{r}_{1} d \mathbf{r}_{2} \\
+		&= \frac{Ze^{2}}{4 \pi \epsilon_{0}} \left( \ev{\frac{1}{r_{1}}} + \ev{\frac{1}{r_{2}}} \right) \\
+		&= 2 \frac{Ze^{2}}{4 \pi \epsilon_{0}} \ev{\frac{1}{r}} \\
+		&= 2 \frac{Ze^{2}}{4 \pi \epsilon_{0}} \frac{Z}{a}.
+	\end{aligned}
+\end{equation}
+It is important to note that
+\begin{gather}
+	\frac{e^{2}}{4 \pi \epsilon_{0} a} \simeq 27.2 \; \text{eV}.
+\end{gather}
+Therefore the $\langle V_{e-I}\rangle$ reads
+\begin{gather}
+	\langle V_{e-I}\rangle  = 2Z^{2} \times 27.2 \; \text{eV}.
+\end{gather}
+Using a new trial wavefunction
+\begin{gather}
+	\Psi(\mathbf{r}_{1}, \mathbf{r}_{2}) = \frac{Z^{3}}{\pi a^{3}} e^{-\frac{Z (r_{1} + r_{2} +\lambda)}{a}}.
+\end{gather}
+The exchange term $\langle V_{e-e} \rangle$ has the form
+\begin{equation}
+	\begin{aligned}
+		\langle V_{e-e} \rangle
+		&= \int \Psi \frac{e^{2}}{4 \pi \epsilon_{0}} \frac{1}{\abs{\mathbf{r}_{1} - \mathbf{r}_{2}}} \Psi d \mathbf{r}_{1} d \mathbf{r}_{2} \\
+		&= \frac{e^{2}}{4 \pi \epsilon_{0}} \left( \frac{Z^{3}}{\pi a^{3}} \right)^{2} \int \frac{e^{-2 Z (r_{1} + r_{2} + \lambda)/a}}{\abs{\mathbf{r}_{1} - \mathbf{r}_{2}}} d\mathbf{r}_{1} d \mathbf{r}_{2} .
+	\end{aligned}
+\end{equation}
+Using the law of cosines
+\begin{gather}
+	\mathbf{r}_{1} - \mathbf{r}_{2} = \sqrt{r_{1}^{2} + r_{2}^{2} - 2 r_{1} r_{2} \cos \theta_{2}},
+\end{gather}
+where $\theta_{2} = \widehat{\mathbf{r}_{1}, \mathbf{r}_{2}}$. Set
+\begin{equation}
+	\begin{aligned}
+		I_{2} &\equiv \int \frac{e^{-2Z r_{2} / a}}{\abs{\mathbf{r}_{1} - \mathbf{r}_{2}}} d\mathbf{r}_{2} \\
+		&= \int_{0}^{2\pi} \int_{0}^{\pi} \int_{-\infty}^{\infty} \frac{ e^{-2Z r_{2} / a} }{\sqrt{r_{1}^{2} + r_{2}^{2} - 2 r_{1} r_{2} \cos \theta_{2}}} r_{2}^{2} \sin \theta_{2} d r_{2} d \theta_{2} d\phi_{2}.
+	\end{aligned}
+\end{equation}
+One can have $\dps\int_{0}^{2 \pi} d\phi_{2} = 2 \pi$, and $t = r_{1}^{2} + r_{2}^{2} - 2 r_{1} r_{2} \cos \theta_{2} \Rightarrow dt = 2 r_{1} r_{2} \sin \theta_{2} d\theta_{2}$
+\begin{equation}
+	\begin{aligned}
+		\int_{0}^{\pi} \frac{\sin \theta_{2}}{ \sqrt{r_{1}^{2} + r_{2}^{2} - 2 r_{1} r_{2} \cos \theta_{2}} } d\theta_{2} 
+		&= \eval{ \frac{\sqrt{t}}{r_{1} r_{2}} }_{(r_{1} - r_{2})^{2}}^{(r_{1} + r_{2})^{2}} \\
+		&= \frac{1}{r_{1} r_{2}} \left( \sqrt{r_{1}^{2} + r_{2}^{2} + 2 r_{1} r_{2}} - \sqrt{r_{1}^{2} + r_{2}^{2} - 2 r_{1} r_{2}} \right) \\
+		&= \frac{1}{r_{1} r_{2}} \left[ (r_{1} + r_{2}) - \abs{r_{1} - r_{2}} \right] \\
+		&=
+		\begin{cases}
+			2 / r_{1} , \quad r_{2} < r_{1}, \\
+			2 / r_{2} , \quad r_{2} > r_{1}.
+		\end{cases}
+	\end{aligned}
+\end{equation}
+Thus
+\begin{equation}
+	\begin{aligned}
+		I_{2} 
+		&= 4 \pi \left( \frac{1}{r_{1}} \int_{0}^{r_{1}} e^{- \frac{2Z r_{2}}{a}} r_{2}^{2} dr_{2} + \int_{r_{1}}^{\infty} e^{- \frac{2Z r_{2}}{a}} r_{2} d r_{2}\right) \\
+		&= 4 \pi \left[ \frac{1}{r_{1}} \left[e^{- \frac{2Z r_{2}}{a}} \left( - \frac{a r_{2}^{2}}{2Z} - \frac{r_{2}a^{2}}{2Z^{2}} - \frac{a^{3}}{4Z^{3}} \right)\right]_{0}^{r_{1}} + \left[e^{- \frac{2Z r_{2}}{a}} \left(- \frac{r_{2} a}{2Z} + \frac{a}{4Z^{2}} \right)\right]_{r_{1}}^{\infty} \right] \\
+		& = \frac{\pi a^{3}}{Z^{3} r_{1}} \left[ 1 - \left( 1 + \frac{Z r_{1}}{a} \right) e^{-2Z r_{1} / a} \right].
+	\end{aligned}
+\end{equation}
+Therefore,
+\begin{equation}
+	\begin{aligned}
+		\langle V_{e-e} \rangle = \frac{e^{2}}{4 \pi \epsilon_{0}} \left( \frac{Z^{3}}{\pi a^{3}} \right) \int \left[ 1 - \left( 1 + \frac{Z r_{1}}{a} \right) e^{-\frac{2Z r_{1}}{a}} \right] e^{-\frac{2Z (r_{1} + \lambda)}{a}} r_{1} \sin \theta_{1} d r_{1} d \theta_{1} d\phi_{1},
+	\end{aligned}
+\end{equation}
+where $\int d\phi_{1} d\theta_{1} = 4 \pi$. In particular,
+\begin{equation}
+	\begin{aligned}
+		\langle V_{e-e} \rangle
+		&= \frac{e^{2}}{4 \pi \epsilon_{0}} \left( \frac{Z^{3}}{\pi a^{3}} \right) e^{ - \frac{2Z \lambda}{a} } 4\pi \int_{0}^{\infty} \left[e^{-\frac{2Z r_{1}}{a}} r_{1} - \left( r_{1} + \frac{Z r_{1}^{2}}{a}  \right)e^{-\frac{4 Z r_{1}}{a}}\right] d r_{1} \\
+		&= \frac{e^{2}}{4 \pi \epsilon_{0}} \left( \frac{Z^{3}}{\pi a^{3}} \right) e^{ - \frac{2Z \lambda}{a} } 4\pi \left( \frac{a^{2}}{4Z^{2}} - \frac{a^{2}}{16Z^{2}} - \frac{a^{2}}{32Z^{2}} \right) \\
+		&= \frac{e^{2}}{4 \pi \epsilon_{0}} \left( \frac{Z^{3}}{\pi a^{3}} \right) e^{ - \frac{2Z \lambda}{a} } 4\pi \frac{5 a^{2}}{32Z^{2}}  \\
+		&= \frac{5Z}{8a} \frac{e^{2}}{4 \pi \epsilon_{0}} e^{-\frac{2Z \lambda}{a}}. 
+	\end{aligned}
+	\label{Eq: E exch}
+\end{equation}
+Using \eqref{Eq: E exch} with $Z = 2, \lambda = 0.075$. \\
+A new Hamiltonian reads
+\begin{gather}
+	H = -\frac{\hbar^{2}}{2m_{e}}( \nabla_{1}^{2} + \nabla_{2}^{2} )
+	- \frac{Ze^{2}}{4 \pi \epsilon_{0}}\left(\frac{1}{r_{1} + \frac{1}{2} \lambda} + \frac{1}{r_{2} + \frac{\lambda}{2} }\right)
+	+ \frac{e^{2}}{4 \pi \epsilon_{0}} \frac{1}{|\mathbf{r}_{1} - \mathbf{r}_{2}|}.
+\end{gather}
+The expectation value of $\langle V_{e-I} \rangle$ reads
+\begin{gather}
+	\langle V_{e-I} \rangle = \frac{Ze^{2}}{4 \pi \epsilon_{0}}\left( \ev{\frac{1}{r_{1} + \frac{\lambda}{2}} }  + \ev{\frac{1}{r_{2} + \frac{\lambda}{2}} } \right).
+\end{gather}
+Using Taylor's expansion w.r.t $\lambda$
+\begin{gather}
+	\frac{1}{r_{1} + \frac{\lambda}{2}} \simeq \frac{1}{r_{1}} - \frac{\lambda}{2} \frac{1}{r_{1}^{2}} + ...
+\end{gather}
+Therefore,
+\begin{gather}
+	\ev{\frac{1}{r_{1} + \frac{\lambda}{2}} } = \ev{ \frac{1}{r_{1}}} - \ev{\frac{\lambda}{2} \frac{1}{r_{1}^{2}}} + ...
+\end{gather}
+\begin{equation}
+	\begin{aligned}
+		\langle V_{e-I} \rangle 
+		&\simeq  \frac{Ze^{2}}{4 \pi \epsilon_{0}} \left(\ev{\frac{1}{r_{1}}} - \frac{\lambda}{2} \ev{\frac{1}{r_{1}^{2}}} + \ev{\frac{1}{r_{2}}} - \frac{\lambda}{2} \ev{\frac{1}{r_{2}^{2}}}\right) \\
+		&= \frac{2 Ze^{2}}{4 \pi \epsilon_{0}} \left(\frac{Z}{a} - \frac{\lambda}{2} \frac{2Z^{2}}{a^{2}} \right) = \frac{2 e^{2}}{4 \pi \epsilon_{0} a} Z^{2} \left(1 - \frac{Z \lambda}{a} \right) .
+	\end{aligned}
+\end{equation}
+%\begin{figure}[!h]
+%	\centering
+%	\includegraphics[width=0.85\linewidth]{Figure_1.pdf}
+%	\caption{Absoprtion spectrum for TNN case.}
+%\end{figure}
+}
+\newpage
+\begin{problem}{Homework, The degenerate perturbation theory}{p6}
+	In non-degenerate perturbation case, we obtained the eigenvalues for the $k^{\text{th}}$ correction as
+	\begin{gather*}
+		\varepsilon_{n}^{k} = \bra{\psi_{n}^{0}} H' \ket{\psi_{n}^{k - 1}},
+	\end{gather*}
+	and the eigenvector up to second order as
+	\begin{gather*}
+			\ket{\psi_{n}^{1}} = - \sum_{m \neq n} \frac{ H_{mn}' }{\varepsilon_{m}^{0} - \varepsilon_{n}^{0}} \ket{\psi_{m}^{0}}, \\
+			\ket{\psi_{n}^{1}} = - \sum_{m \neq n} \left( \sum_{\ell \neq n} \frac{H'_{ml} H'_{ln}}{(\varepsilon_{m}^{0} - \varepsilon_{n}^{0})(\varepsilon_{\ell}^{0} - \varepsilon_{n}^{0})} - \frac{H'_{mn} H'_{nn}}{ (\varepsilon_{m}^{0}  - \varepsilon_{n}^{0} )^{2} } \right) \ket{\psi_{m}^{0}},
+	\end{gather*}
+	where
+	\begin{gather*}
+		H'_{mn} = \bra{\psi_{m}^{0}} H' \ket{\psi_{n}^{0}}.
+	\end{gather*}
+	For the case degenerate bands, the normal perturbation theory fails. Therefore it is necessary to derive the degenerate perturbation theory.
+\end{problem}
+
+\solve{
+Assuming that
+\begin{gather}
+	H \ket{\psi_{a}^{0}} = \varepsilon^{0} \ket{\psi_{a}^{0}}, \quad 
+	H \ket{\psi_{b}^{0}} = \varepsilon^{0} \ket{\psi_{b}^{0}}, \quad
+	\braket{\psi_{a}^{0}}{\psi_{b}^{0}} = 0.
+\end{gather}
+The linear combinations of two states $\ket{\psi_{a}^{0}}$ and $\ket{\psi_{b}^{0}}$ are also eigenvectors of $H^{0}$, with the same eigenvalue $\varepsilon^{0}$. In particular,
+\begin{gather}
+	\ket{\psi^{0}} = c_{1}^{(0)} \ket{\psi_{a}^{0}} + c_{2}^{(0)} \ket{\psi_{b}^{0}},
+\end{gather}
+and
+\begin{gather}
+	H \ket{\psi}= \varepsilon \ket{\psi}.
+	\label{Eq: H psi = E psi}
+\end{gather}
+In the perturbation theory $H = H^{0} + \lambda H'$, the energy and wavefunction have the form
+\begin{gather}
+	\ket{\psi} = \psi^{0} + \lambda \psi^{1} + \lambda^{2} \psi^{2} + \cdots ,\\
+	\varepsilon = \varepsilon^{0} + \varepsilon^{1} + \varepsilon^{2} + \cdots ,
+\end{gather}
+and the Sch\"{o}dinger equation is 
+\begin{gather}
+	( H^{0} + \lambda H' ) ( \psi^{0} + \lambda \psi^{1} + \lambda^{2} \psi^{2} + \cdots ) = (\varepsilon^{0} + \varepsilon^{1} + \varepsilon^{2} + \cdots) ( \psi^{0} + \lambda \psi^{1} + \lambda^{2} \psi^{2} + \cdots ).
+\end{gather}
+Considering the first order perturbation, we obtain
+\begin{gather}
+	(H^{0} - \varepsilon^{0}) \ket{\psi^{1}} + H' \ket{\psi^{0}} = \varepsilon^{1} \ket{\psi^{0}}.
+\end{gather}
+Taking the inner product with $\bra{\psi_{a}^{0}}$ and $\bra{\psi_{b}^{0}}$, respectively, we obtain
+\begin{equation}
+	\begin{aligned}
+		\begin{cases}
+			\bra{\psi_{a}^{0}} (H^{0} - \varepsilon^{0}) \ket{\psi^{1}} + \bra{\psi_{a}^{0}} H' \ket{\psi^{0}} = \varepsilon^{1} \bra{\psi_{a}^{0}} \ket{\psi^{0}}, \\
+			\bra{\psi_{b}^{0}} (H^{0} - \varepsilon^{0}) \ket{\psi^{1}} + \bra{\psi_{b}^{0}} H' \ket{\psi^{0}} = \varepsilon^{1} \bra{\psi_{b}^{0}} \ket{\psi^{0}},
+		\end{cases}\\
+		\Rightarrow
+		\begin{cases}
+			c_{1}^{(0)} \bra{\psi_{a}^{0}} H' \ket{\psi_{a}^{0}} + c_{2}^{(0)} \bra{\psi_{a}^{0}} H' \ket{\psi_{b}^{0}} = \alpha \varepsilon^{1},\\
+			c_{1}^{(0)} \bra{\psi_{b}^{0}} H' \ket{\psi_{a}^{0}} + c_{2}^{(0)} \bra{\psi_{b}^{0}} H' \ket{\psi_{b}^{0}} = \beta \varepsilon^{1}.
+		\end{cases}
+		\label{Eq: DG band Schrodinger eq}
+	\end{aligned}
+\end{equation}
+Setting that $H_{ij}' = \bra{\psi_{i}^{0}} H' \ket{\psi_{j}^{0}}$, where $i,j = a,b$. It is important to note that $\bra{\psi_{i}^{0}} \ket{\psi_{j}^{0}} = \delta_{ij}$ and $H_{ji}' = (H_{ij}')^{*}$. Therefore, the Eqs.~\eqref{Eq: DG band Schrodinger eq} can be written as
+\begin{gather}
+	c_{1}^{(0)} H_{a a}' + c_{2}^{(0)} H_{a b} = \alpha \varepsilon^{1}, \\
+	c_{1}^{(0)} H_{b a}' + c_{2}^{(0)} H_{b b} = \alpha \varepsilon^{1}.
+\end{gather}
+In the matrix form, these two equation read
+\begin{gather}
+	\begin{pNiceMatrix}
+		H_{aa}' & H_{ab}' \\
+		H_{ba}' & H_{bb}'
+	\end{pNiceMatrix}
+	\begin{pNiceMatrix}
+		c_{1}^{(0)} \\
+		c_{2}^{(0)}
+	\end{pNiceMatrix}
+	= \varepsilon^{1}
+	\begin{pNiceMatrix}
+		c_{1}^{(0)} \\
+		c_{2}^{(0)}
+	\end{pNiceMatrix}
+	\label{Eq: Eigenfunction & eigenvalue eq}
+\end{gather}
+Diagonalizing Eq.~\eqref{Eq: Eigenfunction & eigenvalue eq}, i.e
+\begin{equation}
+	\begin{aligned}
+		&\begin{vNiceMatrix}
+			H_{aa}' - \varepsilon^{1} & H_{ab}' \\
+			H_{ba}' & H_{bb}' - \varepsilon^{1}
+		\end{vNiceMatrix}
+		= 0\\
+		&\Rightarrow
+		(H_{aa}' - \varepsilon^{1}) ( H_{bb}' - \varepsilon^{1} ) - \abs{H_{ab}'}^{2} = 0 \\ 
+		&\Rightarrow
+		H_{aa}' H_{bb}' - \varepsilon^{1} H_{aa}' - \varepsilon^{1} H_{bb}' - (\varepsilon^{1})^{2}- \abs{H_{ab}'}^{2} = 0 .
+		\label{Eq: Secular equation}
+	\end{aligned}
+\end{equation}
+The solution has the form
+\begin{boxB}
+	\begin{gather}
+		\varepsilon^{1} =  \frac{H_{aa}' + H_{bb}'}{2} \pm \sqrt{ \left( \frac{  H_{aa}' + H_{bb}' }{2} \right)^{2} + \abs{H_{ab}'}^{2} }.
+		\label{Eq: Eigenvalues of secular equation}
+	\end{gather}
+\end{boxB}
+In fact, there are not only two eigenfunctions belonging to the same eigenvalue $\varepsilon^{0}$ of the energy. Therefore, we can write the Eq.~\eqref{Eq: Secular equation} in a more general form
+\begin{gather}
+	\det(H_{n n'}' - \varepsilon^{1} \delta_{nn'}) = 0,
+\end{gather}
+whence
+\begin{gather}
+	\ket{\psi^{0}} = \sum_{m} c_{m}^{(0)} \ket{\psi_{m}^{0}}, \bra{\psi_{n}} \ket{\psi_{n'}} = \delta_{nn'}.
+\end{gather}
+The eigenvalues of Eq.~\eqref{Eq: Secular equation} are now distinct. This means that the first-order correction splits the energy level $\varepsilon^{0}$. As we can say, the perturbation removes the degeneracy. The removal may be either total or partial, meaning that $\varepsilon^{1}$ may still remain degenerate. Therefore, in order to determine the second-order correction to the wave function, one needs to calculate the first-order correction for this case. In particular,
+\begin{gather}
+	(H^{0} - \varepsilon^{0}) \ket{\psi^{2}} + (H' - \varepsilon^{1}) \ket{\psi^{1}} = \varepsilon^{2} \ket{\psi^{0}},
+\end{gather}
+we take the inner product with $\bra{\psi^{0}}$
+\begin{equation}
+	\begin{aligned}
+		\bra{\psi^{0}} (H^{0} - \varepsilon^{0}) \ket{\psi^{2}} + \bra{\psi^{0}} (H' - \varepsilon^{1}) \ket{\psi^{1}} 
+		&= \bra{\psi^{0}} \varepsilon^{2} \ket{\psi^{0}}.
+	\end{aligned}
+\end{equation}
+The first term are zero since $H$ is hermitian. If $\varepsilon^{1}$ still remain degenerate, then the transition matrix elements $\bra{\psi_{n}^{0}} \varepsilon^{1} \ket{\psi_{n'}^{0}}$ between the states $n,n'$ are zero. And $\ket{\psi^{1}} = \sum_{n'} \frac{H_{mn'}}{\varepsilon_{n}^{(0)} - \varepsilon_{m}^{(0)} } c_{n'}^{(0)} \ket{\psi_{n}^{0}}$. Therefore we obtain the matrix element for $\varepsilon^{2}$
+\begin{gather}
+	\varepsilon^{2}_{nn'} = \sum_{m} \frac{H'_{nm} H'_{mn'}}{ \varepsilon_{n}^{(0)} - \varepsilon_{m}^{(0)} }.
+\end{gather}
+}
+
+\end{document}
